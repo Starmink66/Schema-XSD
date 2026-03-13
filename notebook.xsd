@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="notebook">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="offices">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="office" type="officeType" minOccurs="1" maxOccurs="unbounded"></xs:element>  
+            </xs:sequence> 
+          </xs:complexType>
+        </xs:element> 
+        <xs:element name="person" type="personType" minOccurs="1" maxOccurs="unbounded"></xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="officeType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="code" type="xs:ID" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>  
+  </xs:complexType>
+  <xs:complexType name="personType">
+    <xs:sequence>
+      <xs:element name="name" type="nameType" maxOccurs="1"></xs:element>
+      <xs:element name="address" type="addressType" maxOccurs="1"></xs:element>
+      <xs:element name="phones" type="phonesType" maxOccurs="1"></xs:element>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="office" type="xs:IDREF" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="nameType">
+    <xs:sequence>
+      <xs:element name="first" type="xs:string" maxOccurs="1"></xs:element>
+      <xs:element name="surname" type="xs:string" maxOccurs="1"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="addressType">
+    <xs:all>
+      <xs:element name="city" type="xs:string" maxOccurs="1"></xs:element>
+      <xs:element name="street" type="xs:string" maxOccurs="1"></xs:element>
+      <xs:element name="index" type="indexType" maxOccurs="1"></xs:element>
+    </xs:all>
+  </xs:complexType>
+  <xs:complexType name="phonesType">
+    <xs:sequence>
+      <xs:element name="phone" type="phoneType" minOccurs="0" maxOccurs="unbounded"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name='phoneNo'> 
+	<xs:restriction base='xs:string'> 
+		<xs:pattern value='\d{3}-\d{2}-\d{2}'/> 
+	</xs:restriction> 
+</xs:simpleType> 
+<xs:complexType name="phoneType">
+  <xs:simpleContent>
+    <xs:extension base="phoneNo">
+      <xs:attribute  name="type" type="typeStr" use="optional" />
+    </xs:extension>
+  </xs:simpleContent>
+</xs:complexType>
+  <xs:simpleType name='indexType'> 
+  <xs:restriction base='xs:string'> 
+		<xs:pattern value="\d{6}"/>
+	</xs:restriction> 
+</xs:simpleType>
+  <xs:simpleType name='typeStr'> 
+	<xs:restriction base='xs:string'> 
+		<xs:enumeration value='work'/> 
+		<xs:enumeration value='home'/> 
+	</xs:restriction> 
+  </xs:simpleType>
+  </xs:schema>
